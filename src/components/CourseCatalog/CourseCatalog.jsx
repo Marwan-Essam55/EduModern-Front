@@ -1,7 +1,13 @@
 
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { normalizeRole } from "../../context/authUtils";
+import {
+  getCourseId,
+  mergeWithDemoCourses,
+  saveDemoEnrollment,
+} from "../../context/demoCourses";
 import api from "../../api/api";
 import Navbar from "../Navbar";
 
@@ -139,7 +145,7 @@ function SkeletonCard() {
   );
 }
 
-function BrowseCard({ course, onEnroll, isEnrolled, isEnrolling, animIndex }) {
+function BrowseCard({ course, onEnroll, onStartLearning, isEnrolled, isEnrolling, animIndex }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), animIndex * 60);
@@ -154,11 +160,11 @@ function BrowseCard({ course, onEnroll, isEnrolled, isEnrolling, animIndex }) {
       className="group bg-white border border-gray-200 rounded-2xl p-6 flex flex-col gap-4 hover:border-amber-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-out"
       style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(16px)", transition: "opacity 0.45s ease, transform 0.45s ease" }}
       aria-labelledby={`browse-course-${courseId}`}>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-[10px] font-semibold uppercase tracking-widest bg-amber-50 text-amber-700 border border-amber-100 rounded-full px-2.5 py-0.5">
           {course.category || course.Category || "Course"}
         </span>
-        <span className="inline-flex items-center gap-1 text-[10px] text-slate-400 bg-slate-50 border border-slate-100 rounded-full px-2 py-0.5">
+        <span className="inline-flex items-center gap-1 text-[10px] text-slate-400 bg-slate-50 border border-slate-100 rounded-full px-2 py-0.5 shrink-0">
           <Icon.Sparkle />AI Enabled
         </span>
       </div>
@@ -180,14 +186,22 @@ function BrowseCard({ course, onEnroll, isEnrolled, isEnrolling, animIndex }) {
         </span>
         {price !== null && price !== undefined && (
           <span className="flex items-center gap-1.5"><Icon.Tag />
-            <span className="font-semibold text-[#0f172a]">EGP {Number(price).toLocaleString()}</span>
+            <span className="font-semibold text-[#0f172a]">
+              {Number(price) === 0 ? "Free Demo" : `EGP ${Number(price).toLocaleString()}`}
+            </span>
           </span>
         )}
       </div>
       {isEnrolled ? (
-        <div className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold">
-          <Icon.Check />Enrolled
-        </div>
+        <button
+          id={`enrolled-start-btn-${courseId}`}
+          type="button"
+          onClick={() => onStartLearning(courseId)}
+          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-sm font-semibold transition-all duration-200 active:scale-[0.97]"
+        >
+          <Icon.Play />
+          <span>Enrolled — Start Learning</span>
+        </button>
       ) : (
         <button
           id={`enroll-btn-${courseId}`}
@@ -409,6 +423,7 @@ export default function CourseCatalog() {
   const [loading,           setLoading]           = useState(true);
   const [error,             setError]             = useState(null);
   const [search,            setSearch]            = useState("");
+  const [selectedCategory,  setSelectedCategory]  = useState("All");
   const [enrollingCourseId, setEnrollingCourseId] = useState(null);
   const [toast,             setToast]             = useState(null);
 
@@ -441,14 +456,14 @@ export default function CourseCatalog() {
       let response;
       try {
         response = await api.get("/api/Courses/GetMyCourses", { headers });
-      } catch (err) {
+      } catch {
         response = await api.get("/api/Courses/MyCourses", { headers });
       }
-      if (response && response.data) {
-        setMyCourses(Array.isArray(response.data) ? response.data : []);
-      }
+      const apiList = Array.isArray(response?.data) ? response.data : [];
+      setMyCourses(mergeWithDemoCourses(apiList));
     } catch (err) {
-      console.warn("Could not fetch enrolled courses:", err?.message || err);
+      console.warn("Could not fetch enrolled courses, using demo enrollments:", err?.message || err);
+      setMyCourses(mergeWithDemoCourses([]));
     }
   }, []);
 
@@ -465,6 +480,9 @@ export default function CourseCatalog() {
       return;
     }
 
+    const targetCourse = allCourses.find((c) => String(getCourseId(c)) === String(courseId));
+    const title = targetCourse?.title || targetCourse?.Title || targetCourse?.name || "the course";
+
     setEnrollingCourseId(courseId);
     try {
       await api.post(
@@ -475,20 +493,24 @@ export default function CourseCatalog() {
         }
       );
 
-      const targetCourse = allCourses.find((c) => (c.id ?? c.Id ?? c.courseId) === courseId);
-      const title = targetCourse?.title || targetCourse?.Title || targetCourse?.name || "the course";
+      if (targetCourse) saveDemoEnrollment(targetCourse);
       setToast(`Successfully enrolled in "${title}"!`);
       await fetchMyCourses();
     } catch (err) {
       const errMsg = (err?.message || err?.response?.data?.message || err?.response?.data || "").toString();
       const lower = errMsg.toLowerCase();
       if (lower.includes("already enrolled") || lower.includes("already")) {
-        const targetCourse = allCourses.find((c) => (c.id ?? c.Id ?? c.courseId) === courseId);
-        const title = targetCourse?.title || targetCourse?.Title || targetCourse?.name || "this course";
+        if (targetCourse) saveDemoEnrollment(targetCourse);
         setToast(`You are already enrolled in "${title}"!`);
         await fetchMyCourses();
       } else {
-        setToast(errMsg || "Enrollment failed. Please try again.");
+        // Demo mode / offline fallback: enroll locally so the demo flow always succeeds cleanly.
+        console.warn("[CourseCatalog] Live enroll failed, using demo enrollment:", errMsg);
+        if (targetCourse) {
+          saveDemoEnrollment(targetCourse);
+          setMyCourses((prev) => mergeWithDemoCourses([...prev, targetCourse]));
+        }
+        setToast(`Successfully enrolled in "${title}"!`);
       }
     } finally {
       setEnrollingCourseId(null);
@@ -510,8 +532,19 @@ export default function CourseCatalog() {
   }, [logout, navigate]);
 
   const enrolledIds = new Set(
-    myCourses.map((c) => c.id ?? c.Id ?? c.courseId).filter(Boolean)
+    myCourses.map((c) => String(getCourseId(c))).filter((id) => id && id !== "null" && id !== "undefined")
   );
+
+  const categories = [
+    "All",
+    ...Array.from(
+      new Set(
+        allCourses
+          .map((c) => c.category || c.Category)
+          .filter(Boolean)
+      )
+    ),
+  ];
 
   const filterFn = (arr) => {
     if (!search.trim()) return arr;
@@ -522,13 +555,18 @@ export default function CourseCatalog() {
     );
   };
 
-  const filteredAll = filterFn(allCourses);
+  const filteredAll = filterFn(allCourses).filter((c) => {
+    if (selectedCategory === "All") return true;
+    return (c.category || c.Category || "") === selectedCategory;
+  });
   const filteredMy  = filterFn(myCourses);
-  const hasUser = Boolean(user || localStorage.getItem("edu_token") || localStorage.getItem("token"));
+  const hasUser = Boolean(user);
+  const roleKey = normalizeRole(user?.role);
+  const isStudent = hasUser && (!roleKey || roleKey === "student");
   const greeting = user?.name ? `Welcome back, ${user.name.split(" ")[0]}.` : "Course Catalog";
   const portalTag = hasUser ? "Student Portal" : "Course Catalog";
   const portalSubtitle = hasUser
-    ? "Browse the course library, enroll in what excites you, and jump straight into your AI-powered lessons."
+    ? "Jump right into your Demo Course or enroll in any catalog course to launch AI-powered lessons."
     : "Explore available public courses, inspect curriculum details, and kickstart your modern learning journey.";
 
   return (
@@ -545,7 +583,7 @@ export default function CourseCatalog() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 space-y-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 flex-wrap">
             <p className="text-xs text-slate-400">
               {loading ? "Loading courses..." : `${filteredAll.length} course${filteredAll.length !== 1 ? "s" : ""} available`}
@@ -556,9 +594,97 @@ export default function CourseCatalog() {
                 className="w-full pl-9 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 bg-white border border-gray-200 rounded-xl outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition-colors duration-150" />
             </div>
           </div>
+
+          {categories.length > 1 && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Course categories">
+              {categories.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 border transition-all duration-150 ${
+                      active
+                        ? "bg-[#0f172a] text-amber-400 border-[#0f172a] shadow-xs"
+                        : "bg-white text-slate-600 border-gray-200 hover:border-amber-300 hover:text-[#0f172a]"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 sm:pb-24">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 sm:pb-24 space-y-10">
+          {isStudent && filteredMy.length > 0 && (
+            <section aria-labelledby="my-courses-section-heading">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2
+                      id="my-courses-section-heading"
+                      className="text-xl sm:text-2xl font-bold text-[#0f172a]"
+                      style={{ fontFamily: "'Playfair Display', serif" }}
+                    >
+                      My Courses
+                    </h2>
+                    <span className="text-[10px] font-semibold uppercase tracking-widest bg-amber-100 text-amber-800 border border-amber-200 rounded-full px-2.5 py-0.5">
+                      Demo Course
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Ready to try — open the Demo Course or any course you enrolled in below.
+                  </p>
+                </div>
+                <Link
+                  to="/my-courses"
+                  className="text-xs font-semibold text-amber-700 hover:text-amber-800 underline underline-offset-4 whitespace-nowrap"
+                >
+                  View All ({myCourses.length}) →
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredMy.map((course, i) => {
+                  const cId = getCourseId(course);
+                  return (
+                    <MyCourseCard
+                      key={cId ?? i}
+                      course={course}
+                      onStartLearning={handleStartLearning}
+                      animIndex={i}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          <section aria-labelledby="browse-catalog-heading">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h2
+                id="browse-catalog-heading"
+                className="text-xl sm:text-2xl font-bold text-[#0f172a]"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                {selectedCategory === "All" ? "Explore Courses" : selectedCategory}
+              </h2>
+              {selectedCategory !== "All" && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("All")}
+                  className="text-xs font-semibold text-amber-700 hover:text-amber-800"
+                >
+                  Show All
+                </button>
+              )}
+            </div>
+
           {error && !loading && (
             <div className="flex items-center gap-3 bg-red-50 border border-red-100 rounded-xl px-5 py-4 mb-6 text-red-600">
               <Icon.Alert />
@@ -579,13 +705,14 @@ export default function CourseCatalog() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredAll.map((course, i) => {
-                const cId = course.id ?? course.Id ?? course.courseId;
+                const cId = getCourseId(course);
                 return (
                   <BrowseCard
                     key={cId ?? i}
                     course={course}
                     onEnroll={handleEnroll}
-                    isEnrolled={enrolledIds.has(cId)}
+                    onStartLearning={handleStartLearning}
+                    isEnrolled={enrolledIds.has(String(cId))}
                     isEnrolling={enrollingCourseId === cId}
                     animIndex={i}
                   />
@@ -593,6 +720,7 @@ export default function CourseCatalog() {
               })}
             </div>
           )}
+          </section>
         </main>
 
         <footer className="bg-[#0f172a] border-t border-slate-700/40 py-5 px-6">

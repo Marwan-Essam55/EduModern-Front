@@ -3,7 +3,14 @@
 export const TOKEN_KEY = 'edu_token';
 // Every key the app has ever used to persist session data. Logout wipes all of them
 // so no stale token/role/profile can "resurrect" a session after signing out.
-export const SESSION_KEYS = ['edu_token', 'token', 'userRole', 'edu_user_name', 'edu_avatar_url'];
+export const SESSION_KEYS = [
+  'edu_token',
+  'token',
+  'userRole',
+  'edu_user_name',
+  'edu_avatar_url',
+  'edu_demo_enrolled_courses',
+];
 
 const ASPNET_ID_CLAIM = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier';
 const ASPNET_ROLE_CLAIM = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';

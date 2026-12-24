@@ -1,22 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import api from '../api/api';
-
-const MOCK_MY_COURSES = [
-  {
-    id: 1,
-    title: 'INTRODUCTION DOT NET',
-    instructorName: 'Mahmoud Backend Engineer',
-    category: 'Backend Development',
-    tag: 'AI Enabled',
-    description: 'A comprehensive introduction to the .NET ecosystem — covering C# fundamentals, ASP.NET Core, Entity Framework, and REST API development.',
-    progress: 0,
-    totalLessons: 12,
-    completedLessons: 0,
-    thumbnailColor: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-  },
-];
+import { mergeWithDemoCourses } from '../context/demoCourses';
 
 const BookOpenIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -64,7 +50,6 @@ export default function MyCourses() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isUsingMock, setIsUsingMock] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -78,19 +63,13 @@ export default function MyCourses() {
         });
 
         if (isMounted) {
-          if (response.data && Array.isArray(response.data) && response.data.length > 0) {
-            setCourses(response.data);
-            setIsUsingMock(false);
-          } else {
-            setCourses(MOCK_MY_COURSES);
-            setIsUsingMock(true);
-          }
+          const apiList = Array.isArray(response.data) ? response.data : [];
+          setCourses(mergeWithDemoCourses(apiList));
         }
       } catch (err) {
-        console.info('MyCourses API pending or unreachable, using fallback enrolled courses:', err.message);
+        console.info('MyCourses API pending or unreachable, using demo enrolled courses:', err.message);
         if (isMounted) {
-          setCourses(MOCK_MY_COURSES);
-          setIsUsingMock(true);
+          setCourses(mergeWithDemoCourses([]));
         }
       } finally {
         if (isMounted) {
@@ -666,7 +645,6 @@ export default function MyCourses() {
               const description = course.description || course.Description || 'Course overview and learning objectives.';
               const progressVal = Number(course.progress ?? 0);
 
-              const isCompleted = progressVal === 100;
               const hasStarted = progressVal > 0;
               const actionLabel = hasStarted ? 'Continue Learning' : 'Start Learning';
 
@@ -731,10 +709,10 @@ export default function MyCourses() {
                     <button
                       type="button"
                       className="edu-btn-action"
-                      onClick={() => navigate('/learn/1')}
+                      onClick={() => navigate(`/learn/${courseId}`)}
                     >
                       <PlayIcon />
-                      <span>Start Learning</span>
+                      <span>{actionLabel}</span>
                     </button>
                   </div>
                 </article>

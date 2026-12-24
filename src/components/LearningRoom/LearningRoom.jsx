@@ -1,7 +1,8 @@
 
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../../api/api';
+import { findDemoCourseById } from '../../context/demoCourses';
 import s from './LearningRoom.module.css';
 import LessonChat from './LessonChat';
 import NotesTab from './NotesTab';
@@ -405,26 +406,43 @@ export default function LearningRoom() {
   const navigate = useNavigate();
   const { courseId } = useParams();
 
-  const [course, setCourse] = useState(DEFAULT_COURSE);
+  const [remoteCourse, setRemoteCourse] = useState(null);
   const [lessons, setLessons] = useState(DEFAULT_LESSONS);
   const [activeLesson, setActiveLesson] = useState(DEFAULT_LESSONS[0]);
   const [completionToast, setCompletionToast] = useState(null);
 
   const sharedVideoRef = useRef(null);
 
+  const course = useMemo(() => {
+    if (remoteCourse && String(remoteCourse.id) === String(courseId)) {
+      return remoteCourse;
+    }
+    const localCourse = findDemoCourseById(courseId);
+    if (localCourse) {
+      return {
+        id: localCourse.id,
+        title: localCourse.title || DEFAULT_COURSE_TITLE,
+        instructorName: localCourse.instructorName || DEFAULT_COURSE.instructorName,
+      };
+    }
+    return DEFAULT_COURSE;
+  }, [courseId, remoteCourse]);
+
   useEffect(() => {
     let isMounted = true;
+
     async function fetchCourseDetails() {
+      if (!courseId || courseId === 'demo-course') return;
       try {
         const { data } = await api.get(`/api/Courses/GetById/${courseId}`);
         if (isMounted && data) {
-          setCourse(prev => ({
-            ...prev,
+          setRemoteCourse({
+            id: courseId,
             title: data.title || DEFAULT_COURSE_TITLE,
-            instructorName: data.instructorName || prev.instructorName,
-          }));
+            instructorName: data.instructorName || DEFAULT_COURSE.instructorName,
+          });
         }
-      } catch (err) {
+      } catch {
         console.info('[LearningRoom] Demo presentation mode active');
       }
     }
