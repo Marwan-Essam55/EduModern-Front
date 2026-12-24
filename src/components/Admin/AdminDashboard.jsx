@@ -17,6 +17,7 @@ import {
   Trash2,
   LogOut,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 const API_BASE_URL = `${import.meta.env.VITE_API_URL || 'https://edumodern-api.runasp.net'}/api`;
 
@@ -80,6 +81,7 @@ const DEMO_USERS = [
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const registerModalId = useId();
 
   const [users, setUsers] = useState([]);
@@ -335,10 +337,9 @@ export default function AdminDashboard() {
             </button>
             <button
               id="admin-logout-btn"
+              type="button"
               onClick={() => {
-                localStorage.removeItem('token');
-                localStorage.removeItem('edu_token');
-                localStorage.removeItem('userRole');
+                logout();
                 navigate('/login', { replace: true });
               }}
               title="Log out"

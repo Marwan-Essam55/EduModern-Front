@@ -134,7 +134,7 @@ function AddStaff() {
     <div className={styles.adminPage}>
       <div className={styles.pageHeader}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/admin">Dashboard</Link>
           <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
           <span>Admin</span>
           <span className={styles.breadcrumbSep} aria-hidden="true">/</span>

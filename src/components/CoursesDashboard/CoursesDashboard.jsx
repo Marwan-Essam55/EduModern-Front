@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import "./CoursesDashboard.css";
 import CourseCard  from "./CourseCard";
 import CourseModal from "./CourseModal";
@@ -537,6 +539,12 @@ function ManageCourseView({ course, courseLessons = [], onBack, onNotify }) {
 }
 
 export default function CoursesDashboard() {
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
   const [courses,      setCourses]      = useState([]);
   const [loading,      setLoading]      = useState(true);
   const [error,        setError]        = useState(null);
@@ -631,10 +639,33 @@ export default function CoursesDashboard() {
         <div className="edu-dash__brand">
           <span className="edu-dash__brand-name">Edu<span>Modern</span></span>
         </div>
-        <div className="edu-dash__nav-right">
+        <div className="edu-dash__nav-right" style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <span className="edu-dash__nav-badge">
             {selectedCourse ? "Course Manager" : "Instructor Panel"}
           </span>
+          <Link
+            to="/dashboard"
+            style={{ fontSize: "0.8rem", fontWeight: 600, color: "inherit", textDecoration: "none" }}
+          >
+            Dashboard
+          </Link>
+          <button
+            type="button"
+            id="courses-dashboard-logout-btn"
+            onClick={handleLogout}
+            style={{
+              fontSize: "0.8rem",
+              fontWeight: 600,
+              color: "#e11d48",
+              background: "rgba(225, 29, 72, 0.08)",
+              border: "1px solid rgba(225, 29, 72, 0.35)",
+              borderRadius: "8px",
+              padding: "0.35rem 0.8rem",
+              cursor: "pointer",
+            }}
+          >
+            Log Out
+          </button>
         </div>
       </nav>
 

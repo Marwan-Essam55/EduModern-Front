@@ -1,31 +1,19 @@
-import { Navigate } from 'react-router-dom';
-import { decodeToken } from '../context/AuthContext';
-
-function dashboardForRole(role) {
-  const r = (role || '').toLowerCase();
-  if (r === 'admin') return '/admin';
-  if (r === 'instructor' || r === 'teacher') return '/instructor';
-  return '/courses';
-}
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { homePathForRole, normalizeRole } from '../context/authUtils';
 
 export default function ProtectedRoute({ children, requiredRole }) {
-  const storedToken = localStorage.getItem('edu_token') || localStorage.getItem('token');
-
-  if (!storedToken) {
-    return <Navigate to="/login" replace />;
-  }
-
-  const user = decodeToken(storedToken);
+  const { user } = useAuth();
+  const location = useLocation();
 
   if (!user) {
-    localStorage.removeItem('edu_token');
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
-  const userRole = (user.role || '').toLowerCase();
+  const userRole = normalizeRole(user.role);
 
-  if (requiredRole && userRole !== requiredRole.toLowerCase()) {
-    return <Navigate to={dashboardForRole(userRole)} replace />;
+  if (requiredRole && userRole !== normalizeRole(requiredRole)) {
+    return <Navigate to={homePathForRole(userRole)} replace />;
   }
 
   return children;

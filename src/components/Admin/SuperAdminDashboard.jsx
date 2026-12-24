@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import api from '../../api/api';
+import { useAuth } from '../../context/AuthContext';
 
 const INITIAL_INSTRUCTORS = [
   {
@@ -178,6 +179,12 @@ const TrashIcon = () => (
 );
 
 export default function SuperAdminDashboard() {
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -889,12 +896,21 @@ export default function SuperAdminDashboard() {
               <ShieldIcon /> Master Control
             </span>
             <div className="edu-nav-links">
-              <Link to="/dashboard" className="edu-btn-secondary">
+              <Link to="/admin" className="edu-btn-secondary">
                 ← Dashboard
               </Link>
               <Link to="/admin/add-staff" className="edu-btn-secondary">
                 Manage Staff
               </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="edu-btn-secondary"
+                id="super-admin-logout-btn"
+                style={{ cursor: 'pointer', color: '#b91c1c', borderColor: '#fecaca' }}
+              >
+                Log Out
+              </button>
             </div>
           </div>
           <div>

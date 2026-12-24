@@ -13,6 +13,7 @@ import UserProfile      from './components/UserProfile';
 import SuperAdminDashboard from './components/Admin/SuperAdminDashboard';
 import InstructorDashboard from './components/Instructor/InstructorDashboard';
 import AdminDashboard      from './components/Admin/AdminDashboard';
+import AddStaff            from './components/Admin/AddStaff';
 
 function App() {
   return (
@@ -104,6 +105,15 @@ function App() {
           element={
             <ProtectedRoute requiredRole="Admin">
               <SuperAdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/add-staff"
+          element={
+            <ProtectedRoute requiredRole="Admin">
+              <AddStaff />
             </ProtectedRoute>
           }
         />

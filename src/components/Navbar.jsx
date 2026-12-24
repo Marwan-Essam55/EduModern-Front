@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth, decodeToken } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
+import { normalizeRole } from '../context/authUtils';
 
 const LogOutIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -14,13 +15,6 @@ const BookOpenIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-  </svg>
-);
-
-const UserIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
   </svg>
 );
 
@@ -48,17 +42,11 @@ const CloseIcon = () => (
 export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
-  const auth = useAuth();
+  const { user, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const storedToken =
-    localStorage.getItem('edu_token') || localStorage.getItem('token') || '';
-  const token = auth?.token || storedToken;
-  const user = auth?.user || (storedToken ? decodeToken(storedToken) : null);
-
-  const storedRole = (localStorage.getItem('userRole') || '').toLowerCase();
-
-  const isLoggedIn = Boolean(token);
+  // The AuthContext is the single source of truth for the session.
+  const isLoggedIn = Boolean(user);
 
   const rawName = user?.name || user?.fullName || user?.email || (isLoggedIn ? 'Student' : 'User');
   const firstName =
@@ -67,16 +55,13 @@ export default function Navbar() {
       : 'Student';
   const initials = (firstName.slice(0, 2) || 'ME').toUpperCase();
 
-  const userRole = (user?.role || storedRole || '').toString().toLowerCase();
+  const userRole = normalizeRole(user?.role);
   const isStudent = userRole === 'student' || (!userRole && isLoggedIn);
   const isAdmin = userRole === 'admin';
-  const isInstructor = userRole === 'instructor' || userRole === 'teacher';
+  const isInstructor = userRole === 'instructor';
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('edu_token');
-    localStorage.removeItem('userRole');
-    if (auth?.logout) auth.logout();
+    logout();
     navigate('/login', { replace: true });
   };
 

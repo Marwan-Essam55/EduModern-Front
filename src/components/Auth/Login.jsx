@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth, decodeToken } from '../../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
+import { homePathForRole, isTokenValid, normalizeRole } from '../../context/authUtils';
 import api from '../../api/api';
 import styles from './Auth.module.css';
 
@@ -126,27 +127,12 @@ function Login() {
         throw new Error('Invalid response from server. Please try again.');
       }
 
-      localStorage.setItem('token', token);
-      localStorage.setItem('edu_token', token);
+      // login() persists the token and updates the shared auth state.
+      const decodedUser = login(token);
+      const r = normalizeRole(decodedUser?.role) || 'student';
 
-      const decodedUser = login(token) || decodeToken(token);
-      const userRole = (decodedUser?.role || 'Student').toString();
-      localStorage.setItem('userRole', userRole);
-
-      console.log('[Login] User authenticated successfully:', {
-        id: decodedUser?.id,
-        role: decodedUser?.role,
-        name: decodedUser?.name,
-      });
-
-      const r = userRole.toLowerCase();
-      if (r === 'admin') {
-        navigate('/admin', { replace: true });
-      } else if (r === 'instructor' || r === 'teacher') {
-        navigate('/dashboard', { replace: true });
-      } else {
-        navigate('/courses', { replace: true });
-      }
+      // Students go back to the page they were trying to open (if any).
+      navigate(r === 'student' ? intendedPath : homePathForRole(r), { replace: true });
     } catch (err) {
       setError(err.message || 'Login failed. Please check your credentials.');
     } finally {
@@ -173,13 +159,9 @@ function Login() {
         console.warn(`[Login] Backend offline or credentials not found for ${demo.role}. Using local demo token:`, apiErr?.message);
       }
 
-      if (!token || typeof token !== 'string') {
+      if (!isTokenValid(token)) {
         token = buildDemoToken(demo.role, demo.name, demo.email);
       }
-
-      localStorage.setItem('token', token);
-      localStorage.setItem('edu_token', token);
-      localStorage.setItem('userRole', demo.role);
 
       login(token);
 

@@ -16,6 +16,7 @@ import {
   ChevronDown,
   LogOut,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 const API_BASE_URL = `${import.meta.env.VITE_API_URL || 'https://edumodern-api.runasp.net'}/api`;
 
@@ -74,6 +75,7 @@ const DEMO_COURSES = [
 
 export default function InstructorDashboard() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const createModalId = useId();
   const lessonModalId = useId();
 
@@ -387,10 +389,9 @@ export default function InstructorDashboard() {
             </button>
             <button
               id="instructor-logout-btn"
+              type="button"
               onClick={() => {
-                localStorage.removeItem('token');
-                localStorage.removeItem('edu_token');
-                localStorage.removeItem('userRole');
+                logout();
                 navigate('/login', { replace: true });
               }}
               title="Log out"

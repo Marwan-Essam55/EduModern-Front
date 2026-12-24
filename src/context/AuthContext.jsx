@@ -1,83 +1,74 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import {
+  TOKEN_KEY,
+  decodeToken,
+  isTokenValid,
+  clearSessionStorage,
+  readStoredToken,
+} from './authUtils';
 
-const TOKEN_KEY = 'edu_token';
-const ASPNET_ID_CLAIM = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier';
-const ASPNET_ROLE_CLAIM = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
-const ASPNET_NAME_CLAIM = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name';
-const ASPNET_EMAIL_CLAIM = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress';
+// Re-exported for backwards compatibility with existing imports.
+// eslint-disable-next-line react-refresh/only-export-components
+export { decodeToken };
 
-export function decodeToken(token) {
-  try {
-    const payload = token.split('.')[1];
-    const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
-    return {
-      id: decoded.id || decoded.userId || decoded.nameid || decoded.sub || decoded[ASPNET_ID_CLAIM] || '',
-      email: decoded.email || decoded[ASPNET_EMAIL_CLAIM] || decoded[ASPNET_NAME_CLAIM] || '',
-      name: decoded.name || decoded['fullName'] || decoded[ASPNET_NAME_CLAIM] || '',
-      role: (() => {
-        const r = decoded.role ?? decoded.roles ?? decoded[ASPNET_ROLE_CLAIM] ?? '';
-        return Array.isArray(r) ? r[0] || '' : String(r || '');
-      })(),
-      exp: decoded.exp,
-    };
-  } catch {
-    return null;
-  }
-}
-
-function isTokenValid(token) {
-  const user = decodeToken(token);
-  if (!user) return false;
-  return user.exp * 1000 > Date.now();
-}
+// setTimeout overflows (fires immediately) above 2^31-1 ms (~24.8 days).
+const MAX_TIMEOUT_MS = 2_147_483_647;
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => {
-    const stored = localStorage.getItem(TOKEN_KEY);
-    return stored && isTokenValid(stored) ? stored : null;
-  });
+  // Single source of truth: the token. `user` is derived from it.
+  const [token, setToken] = useState(readStoredToken);
 
-  const [user, setUser] = useState(() => {
-    const stored = localStorage.getItem(TOKEN_KEY);
-    return stored && isTokenValid(stored) ? decodeToken(stored) : null;
-  });
+  const user = useMemo(() => (token ? decodeToken(token) : null), [token]);
 
   const login = useCallback((newToken) => {
-    localStorage.setItem(TOKEN_KEY, newToken);
-    setToken(newToken);
+    if (!isTokenValid(newToken)) {
+      throw new Error('Received an invalid or expired session token.');
+    }
+    // Drop any profile/session data cached by a previous account.
+    clearSessionStorage();
     const decoded = decodeToken(newToken);
-    setUser(decoded);
+    localStorage.setItem(TOKEN_KEY, newToken);
+    localStorage.setItem('token', newToken);
+    if (decoded?.role) localStorage.setItem('userRole', decoded.role);
+    setToken(newToken);
     return decoded;
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
+    clearSessionStorage();
     setToken(null);
-    setUser(null);
   }, []);
 
+  // Auto-logout when the token expires.
   useEffect(() => {
-    if (!token) return;
-    const decoded = decodeToken(token);
-    if (!decoded) return;
-    const msUntilExpiry = decoded.exp * 1000 - Date.now();
-    if (msUntilExpiry <= 0) {
-      logout();
-      return;
-    }
+    if (!user?.exp) return;
+    const msUntilExpiry = Math.max(0, user.exp * 1000 - Date.now());
+    if (msUntilExpiry > MAX_TIMEOUT_MS) return;
     const timer = setTimeout(logout, msUntilExpiry);
     return () => clearTimeout(timer);
-  }, [token, logout]);
+  }, [user, logout]);
 
-  return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
-      {children}
-    </AuthContext.Provider>
+  // Keep multiple tabs in sync (logout/login in one tab applies to all).
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key !== null && e.key !== TOKEN_KEY) return;
+      setToken(readStoredToken());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  const value = useMemo(
+    () => ({ user, token, isAuthenticated: Boolean(token), login, logout }),
+    [user, token, login, logout],
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');

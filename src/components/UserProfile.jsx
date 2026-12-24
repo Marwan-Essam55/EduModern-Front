@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { useAuth, decodeToken } from '../context/AuthContext';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { decodeToken, homePathForRole, normalizeRole } from '../context/authUtils';
 import api from '../api/api';
 
 const MOCK_USER = {
@@ -83,7 +84,19 @@ const LockIcon = () => (
 
 export default function UserProfile() {
   const auth = useAuth();
+  const navigate = useNavigate();
   const fileInputRef = useRef(null);
+  const roleKey = normalizeRole(auth?.user?.role);
+  const backPath = homePathForRole(roleKey);
+  const backLabel =
+    roleKey === 'admin' ? 'Back to Admin Dashboard'
+      : roleKey === 'instructor' ? 'Back to Instructor Dashboard'
+        : 'Back to Course Catalog';
+
+  const handleLogout = () => {
+    auth.logout();
+    navigate('/login', { replace: true });
+  };
 
   const [userInfo, setUserInfo] = useState({
     fullName: '',
@@ -796,10 +809,27 @@ export default function UserProfile() {
           </button>
         </form>
 
-        <div className="edu-footer-nav">
-          <Link to="/courses" className="edu-nav-link">
-            ← Back to Course Catalog
+        <div className="edu-footer-nav" style={{ justifyContent: 'space-between' }}>
+          <Link to={backPath} className="edu-nav-link">
+            ← {backLabel}
           </Link>
+          <button
+            type="button"
+            id="profile-logout-btn"
+            onClick={handleLogout}
+            style={{
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              color: '#b91c1c',
+              background: '#fef2f2',
+              border: '1px solid #fecaca',
+              borderRadius: '8px',
+              padding: '0.45rem 0.9rem',
+              cursor: 'pointer',
+            }}
+          >
+            Log Out
+          </button>
         </div>
       </div>
     </div>
