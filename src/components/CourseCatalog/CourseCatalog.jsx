@@ -292,7 +292,7 @@ function PaymentModal({ course, onClose, onSuccess }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ backgroundColor: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
       onClick={handleBackdrop} role="dialog" aria-modal="true" aria-label="Payment modal">
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fadeSlideIn"
+      <div className="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl animate-fadeSlideIn"
         onClick={(e) => e.stopPropagation()}>
         <div className="bg-[#0f172a] px-6 py-5 flex items-center justify-between">
           <div>
@@ -381,7 +381,7 @@ function PaymentModal({ course, onClose, onSuccess }) {
 function Toast({ message, onDone }) {
   useEffect(() => { const t = setTimeout(onDone, 3500); return () => clearTimeout(t); }, [onDone]);
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-[#0f172a] text-white text-sm font-medium px-5 py-3.5 rounded-2xl shadow-xl animate-fadeSlideIn border border-slate-700">
+    <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] sm:w-auto max-w-md flex items-center gap-3 bg-[#0f172a] text-white text-sm font-medium px-4 sm:px-5 py-3.5 rounded-2xl shadow-xl animate-fadeSlideIn border border-slate-700">
       <span className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0 text-white"><Icon.Check /></span>
       {message}
     </div>
@@ -538,14 +538,14 @@ export default function CourseCatalog() {
         <Navbar user={user} onLogout={handleLogout} />
 
         <div className="bg-[#0f172a] border-b border-slate-700/50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-500 mb-1.5">{portalTag}</p>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{greeting}</h1>
+            <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{greeting}</h1>
             <p className="text-sm text-slate-400 max-w-md">{portalSubtitle}</p>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 pb-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 flex-wrap">
             <p className="text-xs text-slate-400">
               {loading ? "Loading courses..." : `${filteredAll.length} course${filteredAll.length !== 1 ? "s" : ""} available`}
@@ -558,7 +558,7 @@ export default function CourseCatalog() {
           </div>
         </div>
 
-        <main className="max-w-7xl mx-auto px-6 lg:px-8 py-6 pb-24">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 sm:pb-24">
           {error && !loading && (
             <div className="flex items-center gap-3 bg-red-50 border border-red-100 rounded-xl px-5 py-4 mb-6 text-red-600">
               <Icon.Alert />

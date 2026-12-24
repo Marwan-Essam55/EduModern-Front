@@ -4,7 +4,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 import Home             from './components/Home';
 import Login            from './components/Auth/Login';
-import Register         from './components/Auth/Register';
+// Register is temporarily hidden while focusing on quick demo login.
+// import Register      from './components/Auth/Register';
 import CoursesDashboard from './components/CoursesDashboard/CoursesDashboard';
 import CourseCatalog    from './components/CourseCatalog/CourseCatalog';
 import MyCourses        from './components/MyCourses';
@@ -23,7 +24,8 @@ function App() {
         <Route path="/"        element={<GuestRoute><Home /></GuestRoute>} />
         <Route path="/home"    element={<GuestRoute><Home /></GuestRoute>} />
         <Route path="/login"   element={<GuestRoute><Login /></GuestRoute>} />
-        <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
+        {/* Temporarily redirect /register to /login during demo mode */}
+        <Route path="/register" element={<Navigate to="/login" replace />} />
 
         <Route path="/courses"  element={<CourseCatalog />} />
         <Route

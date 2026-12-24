@@ -809,7 +809,7 @@ export default function UserProfile() {
           </button>
         </form>
 
-        <div className="edu-footer-nav" style={{ justifyContent: 'space-between' }}>
+        <div className="edu-footer-nav" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
           <Link to={backPath} className="edu-nav-link">
             ← {backLabel}
           </Link>

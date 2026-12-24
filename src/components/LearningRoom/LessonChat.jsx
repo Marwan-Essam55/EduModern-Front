@@ -232,9 +232,9 @@ export default function LessonChat({ currentLesson, lessonId: propLessonId }) {
   return (
     <section
       aria-label="AI Assistant"
-      className="flex flex-col h-[500px] rounded-xl border border-gray-200 bg-gray-50/50 overflow-hidden"
+      className="flex flex-col h-[420px] sm:h-[500px] rounded-xl border border-gray-200 bg-gray-50/50 overflow-hidden"
     >
-      <header className="flex items-center justify-between px-5 py-3 border-b border-gray-200 flex-shrink-0 bg-white">
+      <header className="flex items-center justify-between px-3.5 sm:px-5 py-3 border-b border-gray-200 flex-shrink-0 bg-white">
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.5)]" aria-hidden="true" />
           <h2 id="lesson-chat-title" className="text-sm font-semibold text-gray-800 tracking-tight">
@@ -247,7 +247,7 @@ export default function LessonChat({ currentLesson, lessonId: propLessonId }) {
       </header>
 
       <main
-        className="flex-1 overflow-y-auto px-5 py-5 space-y-4 bg-[#f8fafc] scroll-smooth"
+        className="flex-1 overflow-y-auto px-3.5 sm:px-5 py-4 sm:py-5 space-y-4 bg-[#f8fafc] scroll-smooth"
         aria-live="polite"
         aria-label="Conversation"
       >
@@ -264,7 +264,7 @@ export default function LessonChat({ currentLesson, lessonId: propLessonId }) {
         <div ref={messagesEndRef} aria-hidden="true" />
       </main>
 
-      <footer className="flex-shrink-0 px-4 pb-4 pt-3 border-t border-gray-200 bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.02)]">
+      <footer className="flex-shrink-0 px-3 sm:px-4 pb-3.5 sm:pb-4 pt-3 border-t border-gray-200 bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.02)]">
         <form
           onSubmit={handleSubmit}
           className="flex items-end gap-2"

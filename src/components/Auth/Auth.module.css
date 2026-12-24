@@ -383,3 +383,39 @@
   height: 1px;
   background: var(--slate-200);
 }
+
+@media (max-width: 480px) {
+  .authPage {
+    padding: 1rem 0.75rem;
+    align-items: flex-start;
+  }
+
+  .card {
+    margin: auto 0;
+  }
+
+  .cardHeader {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .cardHeader::after {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .cardTitle {
+    font-size: 1.45rem;
+  }
+
+  .cardBody {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .cardFooter {
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .input {
+    font-size: 1rem;
+  }
+}

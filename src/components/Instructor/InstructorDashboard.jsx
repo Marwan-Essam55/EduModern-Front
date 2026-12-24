@@ -340,7 +340,7 @@ export default function InstructorDashboard() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium transition-all duration-300 ${
+          className={`fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium transition-all duration-300 ${
             toast.type === 'error'
               ? 'bg-rose-50 border-rose-200 text-rose-800 shadow-rose-900/10'
               : 'bg-emerald-50 border-emerald-200 text-emerald-900 shadow-emerald-900/10'
@@ -363,29 +363,32 @@ export default function InstructorDashboard() {
       )}
 
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link to="/home" className="flex items-center gap-2 group">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <Link to="/home" className="flex items-center gap-2 group shrink-0">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-slate-900 font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
                 E
               </div>
-              <span className="font-semibold text-slate-900 tracking-tight text-lg">
+              <span className="font-semibold text-slate-900 tracking-tight text-base sm:text-lg">
                 Edu<span className="text-amber-600">Modern</span>
               </span>
             </Link>
-            <span className="text-slate-300">/</span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+            <span className="hidden md:inline text-slate-300">/</span>
+            <span className="hidden md:inline-flex text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
               Instructor Studio
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
+              type="button"
               onClick={() => setIsCreateCourseOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 active:scale-95 rounded-lg shadow-sm transition-all"
+              title="Create Course"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 active:scale-95 rounded-lg shadow-sm transition-all whitespace-nowrap"
             >
-              <Plus className="w-4 h-4 text-amber-400" />
-              <span>Create Course</span>
+              <Plus className="w-4 h-4 text-amber-400 shrink-0" />
+              <span className="sm:hidden">New</span>
+              <span className="hidden sm:inline">Create Course</span>
             </button>
             <button
               id="instructor-logout-btn"
@@ -395,10 +398,10 @@ export default function InstructorDashboard() {
                 navigate('/login', { replace: true });
               }}
               title="Log out"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Log Out</span>
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
+              <span>Log Out</span>
             </button>
           </div>
         </div>
@@ -417,19 +420,19 @@ export default function InstructorDashboard() {
 
         </div>
 
-        <section aria-label="Key Performance Metrics" className="mb-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+        <section aria-label="Key Performance Metrics" className="mb-8 sm:mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Total Courses
                 </span>
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 group-hover:scale-110 transition-transform">
-                  <BookOpen className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 group-hover:scale-110 transition-transform shrink-0">
+                  <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold text-slate-900">{totalCourses}</span>
+                <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">{totalCourses}</span>
                 <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
                   Published
                 </span>
@@ -437,17 +440,17 @@ export default function InstructorDashboard() {
               <p className="mt-1 text-xs text-slate-400">Total courses in your instructor portfolio</p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Total Enrolled Students
                 </span>
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
-                  <Users className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform shrink-0">
+                  <Users className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold text-slate-900">{totalStudents.toLocaleString()}</span>
+                <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">{totalStudents.toLocaleString()}</span>
                 <span className="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
                   Active Learners
                 </span>
@@ -455,17 +458,17 @@ export default function InstructorDashboard() {
               <p className="mt-1 text-xs text-slate-400">Total student enrollments across all curricula</p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Total Earnings
                 </span>
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
-                  <DollarSign className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform shrink-0">
+                  <DollarSign className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold text-slate-900">
+                <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 break-all">
                   ${totalEarnings.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
@@ -475,9 +478,9 @@ export default function InstructorDashboard() {
         </section>
 
         <section aria-labelledby="course-management-title">
-          <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <h2 id="course-management-title" className="text-lg font-bold text-slate-900">
+          <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <h2 id="course-management-title" className="text-base sm:text-lg font-bold text-slate-900">
                 Course Catalog Management
               </h2>
               <span className="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">
@@ -485,7 +488,7 @@ export default function InstructorDashboard() {
               </span>
             </div>
 
-            <div className="relative min-w-[260px]">
+            <div className="relative w-full md:w-72">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -547,7 +550,7 @@ export default function InstructorDashboard() {
                     key={course.id}
                     className="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
                   >
-                    <div className="p-6">
+                    <div className="p-4 sm:p-6">
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
                           <Layers className="w-3 h-3 text-amber-600" />
@@ -577,7 +580,7 @@ export default function InstructorDashboard() {
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6 pt-2 bg-slate-50/50 border-t border-slate-100 flex items-center gap-2">
+                    <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 bg-slate-50/50 border-t border-slate-100 flex items-center gap-2">
                       <button
                         onClick={() => openAddLessonModal(course)}
                         className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 active:scale-95 rounded-lg shadow-sm transition-all"
@@ -614,15 +617,15 @@ export default function InstructorDashboard() {
                             {course.lessons.map((lesson, idx) => (
                               <div
                                 key={lesson.id || idx}
-                                className="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200/80"
+                                className="flex items-center justify-between gap-2 p-2 rounded-lg bg-white border border-slate-200/80"
                               >
-                                <span className="font-medium text-slate-800 truncate" title={lesson.title}>
+                                <span className="font-medium text-slate-800 truncate min-w-0" title={lesson.title}>
                                   {lesson.orderIndex || idx + 1}. {lesson.title}
                                 </span>
                                 {lesson.videoUrl && (
-                                  <span className="text-[11px] font-mono text-purple-700 bg-purple-50 px-2 py-0.5 rounded flex items-center gap-1">
-                                    <PlayCircle className="w-3 h-3" />
-                                    {lesson.videoUrl.split('/').pop() || 'video'}
+                                  <span className="text-[11px] font-mono text-purple-700 bg-purple-50 px-2 py-0.5 rounded flex items-center gap-1 shrink-0 max-w-[120px] truncate">
+                                    <PlayCircle className="w-3 h-3 shrink-0" />
+                                    <span className="truncate">{lesson.videoUrl.split('/').pop() || 'video'}</span>
                                   </span>
                                 )}
                               </div>
@@ -646,10 +649,10 @@ export default function InstructorDashboard() {
           aria-labelledby={createModalId}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn"
         >
-          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 sticky top-0 z-10">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">
                   <Plus className="w-4 h-4" />
                 </div>
                 <div>
@@ -764,10 +767,10 @@ export default function InstructorDashboard() {
           aria-labelledby={lessonModalId}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn"
         >
-          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 sticky top-0 z-10">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold shrink-0">
                   <Video className="w-4 h-4" />
                 </div>
                 <div>

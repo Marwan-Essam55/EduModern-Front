@@ -287,7 +287,7 @@ export default function AdminDashboard() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium transition-all duration-300 ${
+          className={`fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium transition-all duration-300 ${
             toast.type === 'error'
               ? 'bg-rose-50 border-rose-200 text-rose-800 shadow-rose-900/10'
               : 'bg-emerald-50 border-emerald-200 text-emerald-900 shadow-emerald-900/10'
@@ -310,30 +310,34 @@ export default function AdminDashboard() {
       )}
 
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link to="/home" className="flex items-center gap-2 group">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <Link to="/home" className="flex items-center gap-2 group shrink-0">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-slate-900 font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
                 E
               </div>
-              <span className="font-semibold text-slate-900 tracking-tight text-lg">
+              <span className="font-semibold text-slate-900 tracking-tight text-base sm:text-lg">
                 Edu<span className="text-amber-600">Modern</span>
               </span>
             </Link>
-            <span className="text-slate-300">/</span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+            <span className="hidden md:inline text-slate-300">/</span>
+            <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-full">
               <Shield className="w-3.5 h-3.5" />
               <span>Admin Console</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
+              type="button"
               onClick={() => setIsRegisterModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 active:scale-95 rounded-lg shadow-sm transition-all"
+              title="Register Instructor"
+              aria-label="Register Instructor"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 active:scale-95 rounded-lg shadow-sm transition-all whitespace-nowrap"
             >
-              <UserPlus className="w-4 h-4 text-amber-400" />
-              <span>Register Instructor</span>
+              <UserPlus className="w-4 h-4 text-amber-400 shrink-0" />
+              <span className="sm:hidden">Add</span>
+              <span className="hidden sm:inline">Register Instructor</span>
             </button>
             <button
               id="admin-logout-btn"
@@ -343,10 +347,10 @@ export default function AdminDashboard() {
                 navigate('/login', { replace: true });
               }}
               title="Log out"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Log Out</span>
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
+              <span>Log Out</span>
             </button>
           </div>
         </div>
@@ -365,19 +369,19 @@ export default function AdminDashboard() {
 
         </div>
 
-        <section aria-label="System Metrics Overview" className="mb-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+        <section aria-label="System Metrics Overview" className="mb-8 sm:mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Total Registered Users
                 </span>
-                <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 group-hover:scale-110 transition-transform">
-                  <Users className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 group-hover:scale-110 transition-transform shrink-0">
+                  <Users className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold text-slate-900">{totalRegisteredUsers}</span>
+                <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">{totalRegisteredUsers}</span>
                 <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
                   All Roles
                 </span>
@@ -385,17 +389,17 @@ export default function AdminDashboard() {
               <p className="mt-1 text-xs text-slate-400">Total accounts active across the EduModern LMS</p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Total Instructors
                 </span>
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 group-hover:scale-110 transition-transform">
-                  <GraduationCap className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 group-hover:scale-110 transition-transform shrink-0">
+                  <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold text-slate-900">{totalInstructors}</span>
+                <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">{totalInstructors}</span>
                 <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                   Verified Faculty
                 </span>
@@ -403,17 +407,17 @@ export default function AdminDashboard() {
               <p className="mt-1 text-xs text-slate-400">Instructors granted course publishing privileges</p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Platform Activity
                 </span>
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
-                  <Activity className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform shrink-0">
+                  <Activity className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold text-slate-900">{platformActivityPercentage}%</span>
+                <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">{platformActivityPercentage}%</span>
                 <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
                   Healthy
                 </span>
@@ -425,21 +429,21 @@ export default function AdminDashboard() {
 
         <section aria-labelledby="user-table-heading">
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div className="p-5 border-b border-slate-200/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 border-b border-slate-200/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h2 id="user-table-heading" className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h2 id="user-table-heading" className="text-base sm:text-lg font-bold text-slate-900 flex flex-wrap items-center gap-2">
                   <span>User Management Table</span>
                   <span className="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">
                     {filteredUsers.length} of {users.length}
                   </span>
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5 font-mono">
+                <p className="text-xs text-slate-500 mt-0.5 font-mono break-all">
                   Endpoint: GET /api/Admin/Users
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative min-w-[240px]">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full md:w-auto">
+                <div className="relative w-full sm:w-60">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
@@ -450,12 +454,13 @@ export default function AdminDashboard() {
                   />
                 </div>
 
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto">
                   {['All', 'Student', 'Instructor', 'Admin'].map((tab) => (
                     <button
                       key={tab}
+                      type="button"
                       onClick={() => setSelectedRoleFilter(tab)}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                      className={`flex-1 sm:flex-initial text-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                         selectedRoleFilter === tab
                           ? 'bg-white text-slate-900 shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
@@ -494,11 +499,11 @@ export default function AdminDashboard() {
               ) : (
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="bg-slate-50/80 border-b border-slate-200/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      <th className="py-3.5 px-6">User ID</th>
-                      <th className="py-3.5 px-6">Full Name</th>
-                      <th className="py-3.5 px-6">Email Address</th>
-                      <th className="py-3.5 px-6">Assigned Roles</th>
+                    <tr className="bg-slate-50/80 border-b border-slate-200/80 text-xs font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap">
+                      <th className="py-3 px-4 sm:py-3.5 sm:px-6">User ID</th>
+                      <th className="py-3 px-4 sm:py-3.5 sm:px-6">Full Name</th>
+                      <th className="py-3 px-4 sm:py-3.5 sm:px-6">Email Address</th>
+                      <th className="py-3 px-4 sm:py-3.5 sm:px-6">Assigned Roles</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -513,13 +518,13 @@ export default function AdminDashboard() {
 
                       return (
                         <tr key={user.id} className="hover:bg-slate-50/70 transition-colors">
-                          <td className="py-4 px-6 text-slate-500 font-mono text-xs">
+                          <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-slate-500 font-mono text-xs whitespace-nowrap">
                             <span className="bg-slate-100 px-2 py-1 rounded text-slate-700 font-medium">
                               {user.id}
                             </span>
                           </td>
 
-                          <td className="py-4 px-6">
+                          <td className="py-3.5 px-4 sm:py-4 sm:px-6 whitespace-nowrap">
                             <div className="flex items-center gap-3">
                               <div className="w-8 h-8 rounded-full bg-slate-900 text-amber-400 font-bold flex items-center justify-center text-xs flex-shrink-0">
                                 {initials}
@@ -530,11 +535,11 @@ export default function AdminDashboard() {
                             </div>
                           </td>
 
-                          <td className="py-4 px-6 text-slate-600 font-mono text-xs">
+                          <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-slate-600 font-mono text-xs whitespace-nowrap">
                             {user.email}
                           </td>
 
-                          <td className="py-4 px-6">
+                          <td className="py-3.5 px-4 sm:py-4 sm:px-6 whitespace-nowrap">
                             <div className="flex flex-wrap items-center gap-1.5">
                               {user.roles.map((role) => renderRoleBadge(role))}
                             </div>
@@ -557,8 +562,8 @@ export default function AdminDashboard() {
           aria-labelledby={registerModalId}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 sticky top-0 z-10">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
                   <UserPlus className="w-4 h-4" />

@@ -321,11 +321,6 @@ function Login() {
             })}
           </div>
         </div>
-
-        <div className={styles.cardFooter}>
-          Don&apos;t have an account?{' '}
-          <Link to="/register">Create one</Link>
-        </div>
       </div>
     </div>
   );

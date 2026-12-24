@@ -911,8 +911,13 @@
   .edu-form__actions  { padding-top: 1rem; margin-top: 1rem; }
 }
 
+@media (max-width: 640px) {
+  .edu-dash__nav       { padding: 0 1rem; }
+  .edu-dash__nav-badge { display: none; }
+}
+
 @media (max-width: 480px) {
-  .edu-dash__brand-name    { display: none; }
+  .edu-dash__brand-name    { font-size: 1.05rem; }
   .edu-dash__search-wrap   { max-width: none; width: 100%; }
   .edu-dash__toolbar       { flex-direction: column; align-items: stretch; }
   .edu-btn--primary        { justify-content: center; }

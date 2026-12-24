@@ -645,7 +645,7 @@ export default function CoursesDashboard() {
           </span>
           <Link
             to="/dashboard"
-            style={{ fontSize: "0.8rem", fontWeight: 600, color: "inherit", textDecoration: "none" }}
+            style={{ fontSize: "0.8rem", fontWeight: 600, color: "#e2e8f0", textDecoration: "none", whiteSpace: "nowrap" }}
           >
             Dashboard
           </Link>
@@ -656,12 +656,13 @@ export default function CoursesDashboard() {
             style={{
               fontSize: "0.8rem",
               fontWeight: 600,
-              color: "#e11d48",
-              background: "rgba(225, 29, 72, 0.08)",
-              border: "1px solid rgba(225, 29, 72, 0.35)",
+              color: "#fda4af",
+              background: "rgba(225, 29, 72, 0.16)",
+              border: "1px solid rgba(225, 29, 72, 0.45)",
               borderRadius: "8px",
-              padding: "0.35rem 0.8rem",
+              padding: "0.35rem 0.75rem",
               cursor: "pointer",
+              whiteSpace: "nowrap",
             }}
           >
             Log Out

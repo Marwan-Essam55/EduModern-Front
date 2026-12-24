@@ -381,6 +381,7 @@ export default function SuperAdminDashboard() {
         .edu-nav-links {
           display: flex;
           align-items: center;
+          flex-wrap: wrap;
           gap: 0.75rem;
         }
 
@@ -885,6 +886,35 @@ export default function SuperAdminDashboard() {
           to {
             opacity: 1;
             transform: translateY(0);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .edu-admin-container {
+            padding: 1.25rem 0.875rem;
+          }
+
+          .edu-title {
+            font-size: 1.65rem;
+          }
+
+          .edu-subtitle {
+            font-size: 0.9rem;
+          }
+
+          .edu-card-header,
+          .edu-form {
+            padding: 1.15rem;
+          }
+
+          .edu-tabs-bar {
+            padding: 0.75rem 1rem;
+            flex-wrap: wrap;
+          }
+
+          .edu-btn-secondary {
+            font-size: 0.8rem;
+            padding: 0.45rem 0.8rem;
           }
         }
       `}</style>

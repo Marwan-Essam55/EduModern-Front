@@ -376,6 +376,13 @@
   padding:       0 1.5rem;
   gap:           .25rem;
   flex-shrink:   0;
+  overflow-x:    auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tabNav::-webkit-scrollbar {
+  display: none;
 }
 
 .tabBtn {
@@ -986,7 +993,8 @@
 
   .lessonItem    { padding: .9rem 1rem .9rem 1.25rem; min-height: 44px; }
   .sectionToggle { padding: 1rem 1.25rem; min-height: 48px; }
-  .tabBtn        { padding: 1rem .85rem .85rem; min-height: 44px; }
+  .tabNav        { padding: 0 .75rem; }
+  .tabBtn        { padding: .9rem .75rem .75rem; min-height: 44px; font-size: .75rem; flex-shrink: 0; }
   .backBtn       { padding: .5rem .75rem; min-height: 40px; }
 
   .header {

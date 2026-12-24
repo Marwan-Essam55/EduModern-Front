@@ -220,21 +220,23 @@ export default function Navbar() {
           display: inline-flex;
           align-items: center;
           gap: 0.45rem;
-          background: transparent;
-          border: 1px solid #334155;
-          color: #cbd5e1;
+          background: rgba(239, 68, 68, 0.08);
+          border: 1px solid rgba(239, 68, 68, 0.4);
+          color: #fca5a5;
           font-size: 0.825rem;
-          font-weight: 500;
+          font-weight: 600;
           padding: 0.45rem 0.85rem;
           border-radius: 8px;
           cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
           transition: all 0.2s ease;
         }
 
         .edu-btn-logout:hover {
-          color: #f87171;
+          color: #fecaca;
           border-color: #ef4444;
-          background: rgba(239, 68, 68, 0.1);
+          background: rgba(239, 68, 68, 0.18);
         }
 
         .edu-btn-login {
@@ -279,6 +281,15 @@ export default function Navbar() {
           padding: 0.5rem;
         }
 
+        .edu-mobile-drawer {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          padding: 1.15rem 1.25rem;
+          background: #0f172a;
+          border-top: 1px solid #1e293b;
+        }
+
         @media (max-width: 860px) {
           .edu-nav-menu {
             display: none;
@@ -289,14 +300,41 @@ export default function Navbar() {
             align-items: center;
             justify-content: center;
           }
+        }
 
-          .edu-mobile-drawer {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            padding: 1.25rem 1.5rem;
-            background: #0f172a;
-            border-top: 1px solid #1e293b;
+        @media (max-width: 640px) {
+          .edu-nav-container {
+            padding: 0 0.875rem;
+            gap: 0.5rem;
+          }
+
+          .edu-logo-text {
+            font-size: 1.15rem;
+          }
+
+          .edu-nav-right {
+            gap: 0.45rem;
+            flex-shrink: 0;
+          }
+
+          .edu-nav-profile-link {
+            padding: 0.2rem;
+            gap: 0;
+          }
+
+          .edu-nav-username {
+            display: none;
+          }
+
+          .edu-btn-logout {
+            padding: 0.4rem 0.65rem;
+            font-size: 0.78rem;
+            gap: 0.35rem;
+          }
+
+          .edu-btn-register {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.8rem;
           }
         }
       `}</style>
@@ -375,23 +413,19 @@ export default function Navbar() {
 
               <button
                 type="button"
+                id="navbar-logout-btn"
                 onClick={handleLogout}
                 className="edu-btn-logout"
                 title="Log out of your account"
               >
                 <LogOutIcon />
-                <span className="hidden sm:inline">Logout</span>
+                <span>Logout</span>
               </button>
             </>
           ) : (
-            <>
-              <Link to="/login" className="edu-btn-login">
-                Log In
-              </Link>
-              <Link to="/register" className="edu-btn-register">
-                Get Started
-              </Link>
-            </>
+            <Link to="/login" className="edu-btn-register">
+              Log In
+            </Link>
           )}
 
           <button
@@ -465,24 +499,37 @@ export default function Navbar() {
             </Link>
           )}
 
+          {!isLoggedIn && (
+            <Link
+              to="/login"
+              className="edu-btn-register"
+              style={{ textAlign: 'center', marginTop: '0.25rem' }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Log In / Try Demo
+            </Link>
+          )}
+
           {isLoggedIn && (
             <button
               type="button"
+              id="mobile-navbar-logout-btn"
               onClick={() => { setMobileMenuOpen(false); handleLogout(); }}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: '0.5rem',
-                background: 'transparent',
-                border: '1px solid #334155',
-                color: '#f87171',
+                background: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.45)',
+                color: '#fca5a5',
                 fontSize: '0.875rem',
-                fontWeight: 500,
-                padding: '0.5rem 0.85rem',
+                fontWeight: 600,
+                padding: '0.6rem 1rem',
                 borderRadius: '8px',
                 cursor: 'pointer',
                 marginTop: '0.25rem',
-                width: 'fit-content',
+                width: '100%',
               }}
             >
               <LogOutIcon />

@@ -101,12 +101,12 @@ function HeroSection() {
               instantly — giving you a truly modern academic experience.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
-                to="/register"
+                to="/login"
                 id="hero-get-started-btn"
                 className="
-                  group inline-flex items-center gap-2
+                  group inline-flex items-center justify-center gap-2
                   text-sm font-semibold text-[#0f172a]
                   bg-amber-500 hover:bg-amber-400
                   px-7 py-3.5 rounded-xl
@@ -115,7 +115,7 @@ function HeroSection() {
                   hover:-translate-y-0.5 active:scale-95
                 "
               >
-                Get Started
+                Try Live Demo
                 <span className="group-hover:translate-x-1 transition-transform duration-200">
                   <Icon.ArrowRight />
                 </span>
@@ -123,36 +123,30 @@ function HeroSection() {
               <Link
                 to="/courses"
                 id="hero-courses-catalog-btn"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0f172a] bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 px-6 py-3.5 rounded-xl transition-all duration-200 shadow-sm"
+                className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#0f172a] bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 px-6 py-3.5 rounded-xl transition-all duration-200 shadow-sm"
               >
                 Browse Catalog
-              </Link>
-              <Link
-                to="/login"
-                className="text-sm font-medium text-slate-500 hover:text-slate-800 underline underline-offset-4 transition-colors duration-200"
-              >
-                Already have an account?
               </Link>
             </div>
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-r from-amber-200/40 to-slate-200/30 rounded-3xl blur-xl" />
+            <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-r from-amber-200/40 to-slate-200/30 rounded-3xl blur-xl" />
             <div className="relative bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
-              <div className="bg-[#0f172a] px-4 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-400/80" />
-                  <div className="w-3 h-3 rounded-full bg-amber-400/80" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
+              <div className="bg-[#0f172a] px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400/80" />
+                  <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400/80" />
+                  <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-400/80" />
                 </div>
-                <span className="text-[11px] font-medium text-slate-400">Classroom: Modern Software Architecture</span>
-                <span className="inline-flex items-center gap-1.5 text-[10px] text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-full border border-amber-400/20 font-semibold">
+                <span className="text-[11px] font-medium text-slate-400 truncate">Classroom: Modern Software Architecture</span>
+                <span className="inline-flex items-center gap-1.5 text-[10px] text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-full border border-amber-400/20 font-semibold shrink-0 whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                   LIVE AI
                 </span>
               </div>
 
-              <div className="p-6 bg-slate-900 text-white">
+              <div className="p-4 sm:p-6 bg-slate-900 text-white">
                 <div className="h-44 rounded-xl bg-slate-800 border border-slate-700/60 flex flex-col items-center justify-center text-center p-4 relative overflow-hidden">
                   <div className="w-12 h-12 rounded-full bg-amber-500 flex items-center justify-center text-[#0f172a] font-bold text-lg mb-2 shadow-md">
                     ▶
@@ -202,12 +196,12 @@ function StatsBanner() {
   ];
 
   return (
-    <section className="bg-[#fdfbf7] py-10 px-6 border-y border-[#e8e4dc]">
+    <section className="bg-[#fdfbf7] py-8 sm:py-10 px-4 sm:px-6 border-y border-[#e8e4dc]">
       <div className="max-w-6xl mx-auto">
-        <div className="bg-[#0f172a] rounded-2xl p-8 sm:p-10 shadow-xl border border-slate-800">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+        <div className="bg-[#0f172a] rounded-2xl p-6 sm:p-10 shadow-xl border border-slate-800">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 md:divide-x divide-slate-800">
             {stats.map((item, idx) => (
-              <div key={item.label} className={`text-center ${idx !== 0 ? 'pt-6 md:pt-0 md:pl-6' : ''}`}>
+              <div key={item.label} className={`text-center ${idx !== 0 ? 'md:pl-6' : ''}`}>
                 <div
                   className="text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-500 mb-1"
                   style={{ fontFamily: "'Playfair Display', serif" }}
@@ -486,17 +480,17 @@ function CTASection() {
         <p className="text-sm sm:text-base text-slate-400 max-w-lg mx-auto mb-8 leading-relaxed">
           Join thousands of learners accessing world-class instruction paired with real-time artificial intelligence.
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
           <Link
-            to="/register"
-            className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-[#0f172a] font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5"
+            to="/login"
+            className="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-[#0f172a] font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5"
           >
-            Begin Free Registration
+            Try Live Demo
             <Icon.ArrowRight />
           </Link>
           <Link
             to="/courses"
-            className="inline-flex items-center gap-2 bg-transparent hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 hover:border-amber-400 font-semibold text-sm px-7 py-3.5 rounded-xl transition-all duration-200"
+            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 hover:border-amber-400 font-semibold text-sm px-7 py-3.5 rounded-xl transition-all duration-200"
           >
             Browse Course Catalog
           </Link>

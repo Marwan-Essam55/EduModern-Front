@@ -281,8 +281,8 @@ export default function MyCourses() {
 
         .edu-courses-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-          gap: 1.75rem;
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+          gap: 1.5rem;
         }
 
         .edu-course-card {
@@ -543,6 +543,55 @@ export default function MyCourses() {
           color: #64748b;
           margin: 0 0 1.75rem 0;
           line-height: 1.5;
+        }
+
+        @media (max-width: 640px) {
+          .edu-mycourses-content {
+            padding: 1.75rem 1rem 3.5rem;
+          }
+
+          .edu-page-hero {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            gap: 1rem;
+          }
+
+          .edu-hero-title {
+            font-size: 1.75rem;
+          }
+
+          .edu-hero-subtitle {
+            font-size: 0.92rem;
+          }
+
+          .edu-hero-stats {
+            width: 100%;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+          }
+
+          .edu-stat-box {
+            flex: 1;
+            min-width: 110px;
+            padding: 0.7rem 0.85rem;
+          }
+
+          .edu-search-wrapper {
+            max-width: 100%;
+          }
+
+          .edu-browse-btn {
+            width: 100%;
+            justify-content: center;
+          }
+
+          .edu-card-body {
+            padding: 1.15rem;
+          }
+
+          .edu-card-footer {
+            padding: 0.9rem 1.15rem 1.1rem;
+          }
         }
       `}</style>
 
